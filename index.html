@@ -14,13 +14,16 @@
    PICTURE: a plain hand-drawn steaming mug beside a big joke card
    COLOUR and TYPE: light steel-blue ground matching the navy dark mode, steel blue + green accents, navy outline; Fredoka titles, Patrick Hand jokes
    LAYOUT: one centred column, card first, buttons under it, stacks on phones */
-:root,:root[data-theme=light]{color-scheme:light;--bg:#c7dbea;--ink:#1f2a3a;--card:#fffaf0;--blue:#4f8db3;--tagink:#fff;--green:#a6d4a3;--soft:#2c4459;--btn:#4f8db3;--btnink:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1f2a3a;--ink:#f6f1dc;--card:#2b3a50;--blue:#4f8db3;--tagink:#f6f1dc;--green:#4e9a5a;--soft:#c9c3ad;--btn:#f6f1dc;--btnink:#1f2a3a}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#1f2a3a;--ink:#f6f1dc;--card:#2b3a50;--blue:#4f8db3;--tagink:#f6f1dc;--green:#4e9a5a;--soft:#c9c3ad;--btn:#f6f1dc;--btnink:#1f2a3a}
+:root,:root[data-theme=light]{color-scheme:light;--bg:#c7dbea;--ink:#1f2a3a;--card:#fffaf0;--blue:#4f8db3;--tagink:#fff;--green:#a6d4a3;--soft:#2c4459;--btn:#4f8db3;--btnink:#fff;--brown:#7a4a2a;--punch:#7a4a2a;--rule:#e6d9c8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1f2a3a;--ink:#f6f1dc;--card:#2b3a50;--blue:#4f8db3;--tagink:#f6f1dc;--green:#4e9a5a;--soft:#c9c3ad;--btn:#f6f1dc;--btnink:#1f2a3a;--brown:#c58b5e;--punch:#e8b88c;--rule:#3d4f68}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1f2a3a;--ink:#f6f1dc;--card:#2b3a50;--blue:#4f8db3;--tagink:#f6f1dc;--green:#4e9a5a;--soft:#c9c3ad;--btn:#f6f1dc;--btnink:#1f2a3a;--brown:#c58b5e;--punch:#e8b88c;--rule:#3d4f68}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Patrick Hand","Comic Sans MS",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 h1,.btn{font-family:Fredoka,system-ui,sans-serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root,:root[data-theme=light]{--bg:#9fd8d2;--blue:#2f7f86;--btn:#2f7f86;--green:#f6c9a0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--blue:#3f9aa0;--green:#e3a874}}
+:root[data-theme=dark]{--blue:#3f9aa0;--green:#e3a874}
 </style>
 </head>
 <body>
@@ -36,7 +39,7 @@ h1{margin:0;font-size:clamp(30px,7vw,44px);line-height:1.05;font-weight:700;text
 .q{font-size:clamp(26px,6vw,34px);line-height:1.2;margin:16px 0 0;text-wrap:pretty}
 .a{font-size:clamp(24px,5.5vw,30px);line-height:1.25;margin:18px 0 0;padding:14px 16px;border:2px dashed var(--ink);border-radius:14px;background:var(--green);color:#2a2723}
 .a[hidden],.q[hidden],.btn[hidden]{display:none}
-.card+.card{margin-top:28px}
+.card~.card{margin-top:28px}
 .card[hidden]{display:none}
 .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .btn{min-height:48px;padding:10px 20px;font-size:17px;font-weight:500;border:3px solid var(--ink);border-radius:14px;background:var(--btn);color:var(--btnink);cursor:pointer}
@@ -46,21 +49,27 @@ h1{margin:0;font-size:clamp(30px,7vw,44px);line-height:1.05;font-weight:700;text
 .foot{margin-top:26px;color:var(--soft);font-size:16px;text-align:center}
 .pop{animation:pop .35s ease-out}
 @keyframes pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+.loader{text-align:center;padding:40px 0 30px}
+.loader.solo{min-height:70vh;display:flex;flex-direction:column;justify-content:center}
+.loader p{font-family:Fredoka,system-ui,sans-serif;font-weight:700;font-size:clamp(30px,8vw,42px);line-height:1.1;margin:0}
+.lbar{width:min(300px,80%);height:42px;margin:26px auto 0;border:6px solid var(--ink);border-radius:30px;padding:5px}
+.lbar i{display:block;height:100%;width:8%;background:var(--brown);border-radius:20px;animation:fill 1.8s ease-in-out forwards}
+@keyframes fill{0%{width:8%}55%{width:62%}70%{width:66%}100%{width:100%}}
+.pop{animation:pop .35s ease-out}
+.card::before{background:repeating-linear-gradient(90deg,#2f7f86 0 28px,#d9824a 28px 56px)}
 </style>
 <main class="wrap">
   <header class="top">
-    <svg viewBox="0 0 80 80" aria-hidden="true">
-      <path d="M28 10c-4 6 4 8 0 14M40 8c-4 6 4 8 0 14M52 10c-4 6 4 8 0 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-      <path d="M58 38h6a9 9 0 0 1 0 18h-7" fill="none" stroke="currentColor" stroke-width="4"/>
-      <rect x="14" y="30" width="46" height="42" rx="8" fill="var(--card)" stroke="currentColor" stroke-width="3"/>
-    </svg>
+    <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M38 14c-6 8 6 10 0 18M58 10c-6 8 6 10 0 18M78 14c-6 8 6 10 0 18" fill="none" stroke="var(--brown)" stroke-width="6" stroke-linecap="round"/><path d="M22 44h72v34a26 26 0 0 1-26 26H48a26 26 0 0 1-26-26z" fill="var(--card)" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/><path d="M94 54h6a14 14 0 0 1 0 28h-8" fill="none" stroke="currentColor" stroke-width="8"/></svg>
     <div>
       <h1 id="title">Dada's joke of the day</h1>
       <p class="date" id="date"></p>
     </div>
   </header>
 
-  <section class="card" aria-live="polite">
+  <div class="loader" id="loader" role="status"><p>Dada&rsquo;s joke<br>loading...</p><div class="lbar" aria-hidden="true"><i></i></div></div>
+
+  <section class="card" id="card1" aria-live="polite">
     <span class="tag" id="tag">Today's joke</span>
     <p class="q" id="q"></p>
     <p class="a" id="a" hidden></p>
@@ -70,8 +79,16 @@ h1{margin:0;font-size:clamp(30px,7vw,44px);line-height:1.05;font-weight:700;text
     </div>
   </section>
 
+  <script>
+  // Show the "Dada's joke loading..." bar for a moment, then the joke (skipped if the phone asks for reduced motion).
+  (function(){var L=document.getElementById("loader"),C=document.getElementById("card1");
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { L.remove(); return; }
+    var H=document.querySelector(".top"); H.style.display="none"; L.classList.add("solo"); C.hidden = true;
+    setTimeout(function(){ L.remove(); H.style.display=""; H.classList.add("pop"); C.hidden = false; C.classList.add("pop"); }, 2000);})();
+  </script>
+
   <section class="card" id="card2" aria-live="polite" hidden>
-    <span class="tag">Bonus Christmas joke!</span>
+    <span class="tag">Bonus joke!</span>
     <p class="q" id="q2"></p>
     <p class="a" id="a2" hidden></p>
     <div class="row">
@@ -111,6 +128,7 @@ Why don't dogs make good dancers?|They have two left feet.
 Knock knock. Who's there? Lettuce.|Lettuce who? Lettuce in, it's cold out here!
 I used to play piano by ear.|Now I use my hands.
 Did you hear about the man who got hit in the head with a can of pop?|Luckily it was a soft drink.
+I wanted to grow herbs...|But I couldn't find the thyme.
 Knock knock. Who's there? Atch.|Atch who? Bless you!
 There's a new store called Moderation.|They have everything there.
 Knock knock. Who's there? Cows go.|Cows go who? No, cows go moo!
@@ -136,6 +154,7 @@ I used to work in a shoe recycling shop.|It was sole destroying.
 Why did the car get a flat tire?|There was a fork in the road.
 Why did the tomato blush?|It saw the salad dressing.
 "Dada, make me a sandwich."|"Poof! You're a sandwich."
+Never tell secrets in a cornfield.|There are too many ears.
 What do you call a bear with no teeth?|A gummy bear.
 What do you call a cow in an earthquake?|A milkshake.
 What's brown and sticky?|A stick.
@@ -161,6 +180,7 @@ What did the sock say to the foot?|"You're putting me on."
 I finally sold my vacuum cleaner.|All it was doing was gathering dust.
 What kind of nut has no shell?|A doughnut.
 I used to be a tap dancer...|Until I fell in the sink.
+I dreamed I was drinking a giant orange soda.|It was a Fanta-sea.
 What do you call a fake noodle?|An impasta.
 What do you call a fish that practises medicine?|A sturgeon.
 What do you call a sleeping bull?|A bulldozer.
@@ -186,6 +206,7 @@ I'd tell you a construction joke...|But I'm still working on it.
 I don't trust people who do acupuncture.|They're back stabbers.
 Why are spiders so smart?|They can find everything on the web.
 How much did the pirate pay for his earrings?|A buck-an-ear.
+Everything is finally clicking for me...|My knees, my back, my neck.
 My wife told me I'm average.|I think she's just being mean.
 Did you hear about the restaurant on the moon?|Great food, no atmosphere.
 My doctor told me I'm going deaf.|That was hard to hear.
@@ -211,6 +232,7 @@ Why can't your nose be 12 inches long?|Because then it'd be a foot.
 What do you call a cow that won't give milk?|A milk dud.
 Why do cows have hooves instead of feet?|Because they lactose.
 I got fired from the M&M factory.|I kept throwing out all the W's.
+I was raised as an only child...|Which really drove my sister nuts.
 A man knocked on my door asking for a donation for the local swimming pool.|So I gave him a glass of water.
 "Dada, are we there yet?"|"No, we're here. There is over there."
 Why did Santa's helper see the doctor?|He had low elf-esteem.
@@ -236,6 +258,7 @@ Why was six afraid of seven?|Because seven eight nine.
 I took the shell off my racing snail to make him faster.|If anything, it made him more sluggish.
 What do you call a man with a rubber toe?|Roberto.
 Why did the cat sit on the computer?|To keep an eye on the mouse.
+My conscience is completely clean.|I've never used it.
 What do you call an elephant that doesn't matter?|An irrelephant.
 I just bought a boat for twenty bucks.|It was on sail.
 "Did you get a haircut?"|"No, I got them all cut."
@@ -261,6 +284,7 @@ Why does the mushroom get invited to every party?|He's a fungi.
 What did the fish say when it swam into a wall?|"Dam."
 Why did the coffee taste like dirt?|It was ground this morning.
 Did you hear about the new corduroy pillows?|They're making headlines.
+I hired a handyman...|But he only does odd jobs.
 What did the left eye say to the right eye?|"Between you and me, something smells."
 "Dada, can I watch the TV?"|"Sure, just don't turn it on."
 Why did the potato cross the road?|He saw a fork up ahead.
@@ -286,6 +310,7 @@ I made a joke about statistics.|Turns out it was mean.
 What do lawyers wear to court?|Lawsuits.
 I ate a clock yesterday.|It was very time-consuming.
 Knock knock. Who's there? Boo.|Boo who? Don't cry, it's just a joke.
+I'd tell you a cow joke...|But it's not worth milking.
 Knock knock. Who's there? Justin.|Justin who? Justin time for coffee!
 What did the lettuce say to the celery?|"Quit stalking me."
 Waiter: "How did you find your steak, sir?"|"I moved a potato and there it was."
@@ -311,6 +336,7 @@ I'm learning sign language.|It's pretty handy.
 Singing in the shower is fun until you get soap in your mouth.|Then it's a soap opera.
 What do you call a can opener that doesn't work?|A can't opener.
 I started a new job as a historian...|But there's no future in it.
+There are three kinds of people in the world...|Those who can count, and those who can't.
 Why don't they play poker in the jungle?|Too many cheetahs.
 I used to think I was indecisive.|But now I'm not so sure.
 I'm on a seafood diet.|I see food and I eat it.
@@ -336,6 +362,7 @@ I got fired from the keyboard factory.|I wasn't putting in enough shifts.
 What did the volcano say to its sweetheart?|"I lava you."
 Did you hear about the two antennas that got married?|The ceremony was okay, but the reception was excellent.
 Why did the gardener plant light bulbs?|He wanted to grow a power plant.
+I'd tell you a joke about my inferiority complex...|But it's not very good.
 I'm not lazy.|I'm in energy-saving mode.
 What do you call a fake stone in Ireland?|A sham rock.
 I can't take my dog to the pond anymore.|The ducks keep attacking him. That's what I get for buying a pure bread dog.
@@ -361,6 +388,7 @@ I just burned 2,000 calories.|That's the last time I nap with brownies in the ov
 "I'll call you later."|"Don't call me Later. Call me Dada."
 What do you call a sheep with no legs?|A cloud.
 Why are elevator jokes so good?|They work on so many levels.
+A book fell on my head.|I only have my shelf to blame.
 Did you hear the rumour about butter?|Well, I'm not going to spread it.
 Why can't a bicycle stand up by itself?|It's two tired.
 I used to be an electrician.|The job was shocking.
@@ -386,6 +414,7 @@ Knock knock. Who's there? Olive.|Olive who? Olive you, Dada!
 I used to sell vacuum cleaners.|It really sucked.
 I just wrote a song about tortillas.|Actually, it's more of a wrap.
 I used to be a shoe salesman...|Until they gave me the boot.
+An escalator can never break...|It can only become stairs.
 Why couldn't the pirate play cards?|He was sitting on the deck.
 I'd tell you a joke about a boomerang...|But it'll come back to me.
 What do you call a cold dog?|A chili dog.
@@ -411,6 +440,7 @@ My wife says I never listen to her.|At least I think that's what she said.
 How do you make seven an even number?|Take away the S.
 I don't play soccer because I enjoy it.|I just do it for kicks.
 My wife asked me to sync her phone...|So I threw it in the lake.
+I've started investing in soup stocks.|One day I'll be a bouillonaire.
 If you see a robbery at an Apple Store...|Does that make you an iWitness?
 Did you hear about the fire at the circus?|It was in tents.
 Why did the picture go to jail?|Because it was framed.
@@ -436,6 +466,7 @@ What do you call a monkey that loves potato chips?|A chipmunk.
 "I'm hungry."|"Hi Hungry, I'm Dada."
 What do you call a dog that does magic tricks?|A labracadabrador.
 What do you call an alligator in a vest?|An investigator.
+My Wi-Fi went down for five minutes, so I had to talk to my family.|They seem like nice people.
 How do trees get on the internet?|They log in.
 I'll never play hide-and-seek with mountains.|They always peak.
 What has four wheels and flies?|A garbage truck.
@@ -490,11 +521,50 @@ const day = rawDay >= 0 ? rawDay : ((rawDay % N) + N) % N;
 const cycle = Math.floor(day / N), pos = day % N;
 function orderFor(c) {
   const o = [...Array(N).keys()];
-  if (c === 0) return o;
+  if (c === 0) return mix(o, c);
   let t = (c * 2654435761) >>> 0;
   const rnd = () => { t = (t + 0x6D2B79F5) >>> 0; let r = Math.imul(t ^ (t >>> 15), 1 | t); r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r; return ((r ^ (r >>> 14)) >>> 0) / 4294967296; };
   for (let i = N - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; }
-  return o;
+  return mix(o, c);
+}
+// Keep the days varied: no more than 3 question jokes or 3 one-liners in a row,
+// and jokes that start the same way ("What did ... say", "I'd tell you a joke...", knock-knocks) spread out.
+function kind(i) {
+  const q = J[i][0];
+  if (/^Knock knock/.test(q)) return "K";
+  if (/^I'd tell you a/.test(q)) return "T";
+  if (/^What did .* say/.test(q)) return "S";
+  return /\?\s*$/.test(q) ? "Q" : "O";
+}
+function spread(list, isRare) {
+  // Space the rarer kind of joke evenly through the list instead of letting them bunch up.
+  const rare = list.filter(isRare), rest = list.filter(i => !isRare(i)), out = [];
+  const slots = new Set(rare.map((_, j) => Math.floor((j + 0.5) * list.length / rare.length)));
+  let r = 0, o = 0;
+  for (let k = 0; k < list.length; k++) out.push(slots.has(k) && r < rare.length ? rare[r++] : (o < rest.length ? rest[o++] : rare[r++]));
+  return out;
+}
+function mix(order, c) {
+  // Blend question jokes and one-liners in a loose, random-feeling way: no fixed pattern,
+  // but never more than 3 of the same kind in a row.
+  const isQ = i => kind(i) === "Q" || kind(i) === "S";
+  const A = spread(order.filter(isQ), i => kind(i) === "S");
+  const B = spread(spread(order.filter(i => !isQ(i)), i => kind(i) === "T"), i => kind(i) === "K");
+  let t = ((c + 7) * 2246822519) >>> 0;
+  const rnd = () => { t = (t + 0x6D2B79F5) >>> 0; let r = Math.imul(t ^ (t >>> 15), 1 | t); r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r; return ((r ^ (r >>> 14)) >>> 0) / 4294967296; };
+  const out = []; let a = 0, b = 0, run = 0, lastQ = null;
+  while (a < A.length || b < B.length) {
+    const ra = A.length - a, rb = B.length - b;
+    let takeA = rb === 0 || (ra > 0 && rnd() < ra / (ra + rb));
+    const expected = (out.length + 1) * A.length / (A.length + B.length);
+    const slack = ra + rb > 25 ? 3 : 0.5;          // keep it tighter near the end of the list
+    if (ra > 0 && a < expected - slack) takeA = true;   // don't let one kind fall too far behind
+    if (rb > 0 && a > expected + slack) takeA = false;
+    if (run >= 3 && takeA === lastQ && (takeA ? rb : ra) > 0) takeA = !takeA;
+    out.push(takeA ? A[a++] : B[b++]);
+    run = (takeA === lastQ) ? run + 1 : 1; lastQ = takeA;
+  }
+  return out;
 }
 const todayIdx = sp ? J.length - 1 : orderFor(cycle)[pos];
 let cur = todayIdx, last = -1;
