@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Dada's joke of the day</title>
+<meta name="claude:search" content="A daily dad joke page meant to be opened from a QR code printed on a coffee mug. Each day shows one clean, groan-worthy one-liner or classic dad joke with a tap-to-reveal punchline, Only one joke per day. Hand-drawn style with navy outlines on a light steel-blue page, steel blue and green accents, and a steaming coffee mug. Also known as a joke-a-day calendar or pun of the day.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, silly, morning-coffee friendly; one joke, big and readable
+   IDEA: a page-a-day joke calendar torn off and stuck next to a coffee mug
+   PICTURE: a plain hand-drawn steaming mug beside a big joke card
+   COLOUR and TYPE: light steel-blue ground matching the navy dark mode, steel blue + green accents, navy outline; Fredoka titles, Patrick Hand jokes
+   LAYOUT: one centred column, card first, buttons under it, stacks on phones */
+:root,:root[data-theme=light]{color-scheme:light;--bg:#c7dbea;--ink:#1f2a3a;--card:#fffaf0;--blue:#4f8db3;--tagink:#fff;--green:#a6d4a3;--soft:#2c4459;--btn:#4f8db3;--btnink:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1f2a3a;--ink:#f6f1dc;--card:#2b3a50;--blue:#4f8db3;--tagink:#f6f1dc;--green:#4e9a5a;--soft:#c9c3ad;--btn:#f6f1dc;--btnink:#1f2a3a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1f2a3a;--ink:#f6f1dc;--card:#2b3a50;--blue:#4f8db3;--tagink:#f6f1dc;--green:#4e9a5a;--soft:#c9c3ad;--btn:#f6f1dc;--btnink:#1f2a3a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Patrick Hand","Comic Sans MS",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,.btn{font-family:Fredoka,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:640px;margin:0 auto;padding:clamp(20px,5vw,48px) 18px 40px}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.top svg{flex:none;width:76px;height:76px}
+h1{margin:0;font-size:clamp(30px,7vw,44px);line-height:1.05;font-weight:700;text-wrap:balance}
+.date{margin:4px 0 0;color:var(--soft);font-size:18px}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:22px;padding:clamp(22px,5vw,36px);box-shadow:7px 7px 0 var(--ink);position:relative}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:14px;border-radius:19px 19px 0 0;background:repeating-linear-gradient(90deg,#4f8db3 0 28px,#4e9a5a 28px 56px)}
+.tag{display:inline-block;margin-top:6px;font-size:16px;background:var(--blue);border:2px solid var(--ink);border-radius:99px;padding:2px 12px;color:var(--tagink)}
+.q{font-size:clamp(26px,6vw,34px);line-height:1.2;margin:16px 0 0;text-wrap:pretty}
+.a{font-size:clamp(24px,5.5vw,30px);line-height:1.25;margin:18px 0 0;padding:14px 16px;border:2px dashed var(--ink);border-radius:14px;background:var(--green);color:#2a2723}
+.a[hidden],.q[hidden],.btn[hidden]{display:none}
+.card+.card{margin-top:28px}
+.card[hidden]{display:none}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{min-height:48px;padding:10px 20px;font-size:17px;font-weight:500;border:3px solid var(--ink);border-radius:14px;background:var(--btn);color:var(--btnink);cursor:pointer}
+.btn.alt{background:var(--card);color:var(--ink)}
+.btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.btn:active{transform:translate(2px,2px)}
+.foot{margin-top:26px;color:var(--soft);font-size:16px;text-align:center}
+.pop{animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+</style>
+<main class="wrap">
+  <header class="top">
+    <svg viewBox="0 0 80 80" aria-hidden="true">
+      <path d="M28 10c-4 6 4 8 0 14M40 8c-4 6 4 8 0 14M52 10c-4 6 4 8 0 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <path d="M58 38h6a9 9 0 0 1 0 18h-7" fill="none" stroke="currentColor" stroke-width="4"/>
+      <rect x="14" y="30" width="46" height="42" rx="8" fill="var(--card)" stroke="currentColor" stroke-width="3"/>
+    </svg>
+    <div>
+      <h1 id="title">Dada's joke of the day</h1>
+      <p class="date" id="date"></p>
+    </div>
+  </header>
+
+  <section class="card" aria-live="polite">
+    <span class="tag" id="tag">Today's joke</span>
+    <p class="q" id="q"></p>
+    <p class="a" id="a" hidden></p>
+    <div class="row">
+      <button class="btn" id="reveal" type="button">Tell me!</button>
+      <button class="btn" id="bonus" type="button" hidden>Bonus joke!</button>
+    </div>
+  </section>
+
+  <section class="card" id="card2" aria-live="polite" hidden>
+    <span class="tag">Bonus Christmas joke!</span>
+    <p class="q" id="q2"></p>
+    <p class="a" id="a2" hidden></p>
+    <div class="row">
+      <button class="btn" id="reveal2" type="button">Tell me!</button>
+    </div>
+  </section>
+
+  <p class="foot" id="foot" hidden>That's today's joke. Scan the mug again tomorrow!</p>
+</main>
+
+<script>
+{
+const NAME = "Dada";
+const RAW = `What did the fisherman say to the magician?|"Pick a cod, any cod."
+People who use selfie sticks...|Really need to take a good, long look at themselves.
+What do you call a factory that makes okay products?|A satisfactory.
+What do you call a man with a shovel?|Doug.
+Why don't scientists trust atoms?|Because they make up everything.
+I asked my friend if he wanted to hear a joke about potassium.|He said, "K."
+I'm terrified of elevators...|So I'm taking steps to avoid them.
+What do you call a parade of rabbits hopping backwards?|A receding hare-line.
+Why did the invisible man turn down the job offer?|He couldn't see himself doing it.
+Whenever I try to eat healthy, a chocolate bar looks at me...|And Snickers.
+What do you call a fish wearing a bowtie?|Sofishticated.
+Did you hear about the actor who fell through the floorboards?|He was just going through a stage.
+What do you call a fish with two knees?|A two-knee fish.
+My kid asked me if I was all right.|I said, "No, I'm half left."
+Why did the coach go to the bank?|To get his quarter back.
+What did the janitor say when he jumped out of the closet?|"Supplies!"
+I'm going to stand outside.|So if anyone asks, I'm outstanding.
+How do you talk to a giant?|Use big words.
+Where do boats go when they're sick?|To the dock.
+How do you make a hot dog stand?|Take away its chair.
+Why is the letter T like an island?|Because it's in the middle of waTer.
+My dentist told me I need a crown.|I said, "I know, right?"
+Why don't dogs make good dancers?|They have two left feet.
+Knock knock. Who's there? Lettuce.|Lettuce who? Lettuce in, it's cold out here!
+I used to play piano by ear.|Now I use my hands.
+Did you hear about the man who got hit in the head with a can of pop?|Luckily it was a soft drink.
+Knock knock. Who's there? Atch.|Atch who? Bless you!
+There's a new store called Moderation.|They have everything there.
+Knock knock. Who's there? Cows go.|Cows go who? No, cows go moo!
+Why don't oysters donate to charity?|Because they're shellfish.
+I wanted to go on a diet...|But I have way too much on my plate right now.
+Why did the golfer bring two pairs of pants?|In case he got a hole in one.
+I'd tell you a joke about a bed...|But it hasn't been made up yet.
+What do you call a train carrying bubblegum?|A chew-chew train.
+Two goldfish are in a tank.|One says to the other, "Do you know how to drive this thing?"
+What do you call a snowman with a six-pack?|An abdominal snowman.
+I bought a dog from a blacksmith.|As soon as I got him home, he made a bolt for the door.
+I used to be a train driver...|But I got side-tracked.
+I asked the librarian if they had any books about paranoia.|She whispered, "They're right behind you."
+What do you call a snake that works for the government?|A civil serpent.
+I'm afraid of negative numbers.|I'll stop at nothing to avoid them.
+I got a job at a bakery...|Because I kneaded dough.
+What kind of car does an egg drive?|A yolkswagen.
+I'm thinking about removing my spine.|I feel like it's only holding me back.
+I told my doctor I broke my arm in two places.|He told me to stop going to those places.
+I only know 25 letters of the alphabet.|I don't know y.
+I got my wife a fridge for her birthday.|Her face lit up when she opened it.
+I used to work in a shoe recycling shop.|It was sole destroying.
+Why did the car get a flat tire?|There was a fork in the road.
+Why did the tomato blush?|It saw the salad dressing.
+"Dada, make me a sandwich."|"Poof! You're a sandwich."
+What do you call a bear with no teeth?|A gummy bear.
+What do you call a cow in an earthquake?|A milkshake.
+What's brown and sticky?|A stick.
+I'm reading a book about anti-gravity.|It's impossible to put down.
+"Dada, can you help me with my homework?"|"I'd love to, but it wouldn't be right."
+I wondered why the baseball kept getting bigger.|Then it hit me.
+"Dada, we're out of milk."|"Well, that's an udder disaster."
+What do you call a thieving alligator?|A crookodile.
+Why did the king go to the dentist?|To get his teeth crowned.
+What do you call a sad cup of coffee?|Depresso.
+I used to have a fear of hurdles...|But I got over it.
+What's an astronaut's favourite key on the keyboard?|The space bar.
+My grandfather has the heart of a lion...|And a lifetime ban from the zoo.
+What do you call it when a snowman throws a tantrum?|A meltdown.
+To whoever invented zero:|Thanks for nothing.
+What did the big flower say to the little flower?|"Hi, bud."
+Why do bees have sticky hair?|Because they use honeycombs.
+Why did the coffee file a police report?|It got mugged.
+What do you call a guy lying on your doorstep?|Matt.
+Why are dads so good at jokes?|Years of practice on a captive audience.
+What do you call a knight who is afraid to fight?|Sir Render.
+What did the sock say to the foot?|"You're putting me on."
+I finally sold my vacuum cleaner.|All it was doing was gathering dust.
+What kind of nut has no shell?|A doughnut.
+I used to be a tap dancer...|Until I fell in the sink.
+What do you call a fake noodle?|An impasta.
+What do you call a fish that practises medicine?|A sturgeon.
+What do you call a sleeping bull?|A bulldozer.
+I went to the doctor about my insomnia.|He told me to sleep it off.
+Did you hear about the guy who lost his left side?|He's all right now.
+Time flies like an arrow.|Fruit flies like a banana.
+What did the buffalo say when his son left for college?|Bison.
+I gave all my dead batteries away today.|Free of charge.
+What did the mayonnaise say to the fridge?|"Close the door, I'm dressing."
+My wife is mad that I have no sense of direction.|So I packed up my stuff and right.
+What did one wall say to the other?|"I'll meet you at the corner."
+The shovel was a great invention.|Truly ground-breaking.
+What do you call a deer with no eyes?|No idea.
+"Dada, how do I look?"|"With your eyes."
+What do you call a belt made of watches?|A waist of time.
+Our wedding was so beautiful...|Even the cake was in tiers.
+I went to a seafood disco last week.|I pulled a mussel.
+My boss told me to have a good day...|So I went home.
+I'm not overweight.|I'm just short for my height.
+I'm addicted to brake fluid...|But I can stop whenever I want.
+I hate Russian dolls.|They're so full of themselves.
+I'd tell you a construction joke...|But I'm still working on it.
+I don't trust people who do acupuncture.|They're back stabbers.
+Why are spiders so smart?|They can find everything on the web.
+How much did the pirate pay for his earrings?|A buck-an-ear.
+My wife told me I'm average.|I think she's just being mean.
+Did you hear about the restaurant on the moon?|Great food, no atmosphere.
+My doctor told me I'm going deaf.|That was hard to hear.
+I stayed up all night wondering where the sun went.|Then it dawned on me.
+Why did the dog sit in the shade?|He didn't want to be a hot dog.
+I used to be a tailor...|But it wasn't suited for me.
+I asked my friend to help me with a pothole.|He said he'd fill in for me.
+I lost my job as a stage designer.|I left without making a scene.
+Why did the Christmas tree go to the barber?|It needed a trim.
+What's red and bad for your teeth?|A brick.
+What does a cloud wear under its raincoat?|Thunderwear.
+I'm organizing a hide-and-seek tournament...|But good players are really hard to find.
+How do celebrities stay cool?|They have many fans.
+I just wrote a book about falling down stairs.|It's a step-by-step guide.
+I can't believe I got fired from the calendar factory.|All I did was take a day off.
+I tried to start a hot air balloon business...|But it never took off.
+I accidentally sprayed deodorant in my mouth.|Now I talk with a weird axe-cent.
+I keep trying to lose weight...|But it keeps finding me.
+A ham sandwich walks into a café and orders a coffee.|The barista says, "Sorry, we don't serve food here."
+What do you call a lazy kangaroo?|A pouch potato.
+The pizza guy asked if I wanted it cut into 6 or 8 slices.|I said 6. I could never eat 8.
+Why can't your nose be 12 inches long?|Because then it'd be a foot.
+What do you call a cow that won't give milk?|A milk dud.
+Why do cows have hooves instead of feet?|Because they lactose.
+I got fired from the M&M factory.|I kept throwing out all the W's.
+A man knocked on my door asking for a donation for the local swimming pool.|So I gave him a glass of water.
+"Dada, are we there yet?"|"No, we're here. There is over there."
+Why did Santa's helper see the doctor?|He had low elf-esteem.
+I know a lot of jokes about unemployed people...|But none of them work.
+I named my horse Mayo.|Mayo neighs.
+Why is the obtuse triangle always upset?|Because it's never right.
+Why do melons have big weddings?|Because they cantaloupe.
+Why do cows wear bells?|Because their horns don't work.
+I lost my job at the bank on my first day.|A woman asked me to check her balance, so I pushed her over.
+Why don't eggs tell jokes?|They'd crack each other up.
+I used to run a dating service for chickens...|But I was struggling to make hens meet.
+What did the baby corn say to the mama corn?|"Where's pop corn?"
+I asked a Frenchman if he played video games.|He said, "Wii."
+What do you call a dinosaur with an extensive vocabulary?|A thesaurus.
+Why did the man run around his bed?|To catch up on his sleep.
+I'm not saying I'm going bald...|But my forehead is gaining ground.
+Did you hear about the cow that jumped over the barbed wire fence?|It was an udder catastrophe.
+The rotation of the earth...|Really makes my day.
+I used to be addicted to soap...|But I'm clean now.
+I'd tell you a joke about pizza...|But it's a little cheesy.
+What do you call a sleeping dinosaur?|A dino-snore.
+Why was six afraid of seven?|Because seven eight nine.
+I took the shell off my racing snail to make him faster.|If anything, it made him more sluggish.
+What do you call a man with a rubber toe?|Roberto.
+Why did the cat sit on the computer?|To keep an eye on the mouse.
+What do you call an elephant that doesn't matter?|An irrelephant.
+I just bought a boat for twenty bucks.|It was on sail.
+"Did you get a haircut?"|"No, I got them all cut."
+What did the tree say to the wind?|"Leaf me alone."
+I'd tell you a joke about an umbrella...|But it would go over your head.
+What did the bacon say to the tomato?|"Lettuce get together."
+I don't have a dad bod.|I have a father figure.
+I tried a new restaurant called Karma.|There's no menu. You get what you deserve.
+I'm great at multitasking.|I can waste time, be unproductive and procrastinate all at once.
+Why did the math book look so sad?|It had too many problems.
+Did you hear about the claustrophobic astronaut?|He just needed a little space.
+What do you call a fish with no eyes?|A fsh.
+I told my suitcases there's no vacation this year.|Now I'm dealing with emotional baggage.
+Why did the gym close down?|It just didn't work out.
+How does a coffee bean say goodbye?|"See you latte."
+What do you call a chicken staring at lettuce?|Chicken caesar salad.
+I got a universal remote for Christmas.|This changes everything.
+My wife says I'm the cheapest person she knows.|I'm not buying it.
+Knock knock. Who's there? Wooden shoe.|Wooden shoe who? Wooden shoe like to hear another joke?
+What did the ocean say to the beach?|Nothing, it just waved.
+What do snowmen call their kids?|Chill-dren.
+Why does the mushroom get invited to every party?|He's a fungi.
+What did the fish say when it swam into a wall?|"Dam."
+Why did the coffee taste like dirt?|It was ground this morning.
+Did you hear about the new corduroy pillows?|They're making headlines.
+What did the left eye say to the right eye?|"Between you and me, something smells."
+"Dada, can I watch the TV?"|"Sure, just don't turn it on."
+Why did the potato cross the road?|He saw a fork up ahead.
+I asked my gym instructor if he could teach me to do the splits.|He said, "How flexible are you?" I said, "I can't make Tuesdays."
+What do snowmen do in their spare time?|Just chill.
+"Dada, I'm cold."|"Go stand in the corner. It's 90 degrees."
+I asked my neighbour if I could borrow his lawnmower.|He said, "Sure, just don't take it out of my yard."
+Why did Dada bring a ladder to the bar?|He heard the drinks were on the house.
+What do you call a dad who fell through the ice?|A pop-sicle.
+A guy walks into a bar.|Ouch. It was an iron bar.
+"Dada, can you put the cat out?"|"I didn't know it was on fire."
+I told my wife she should embrace her mistakes.|She gave me a hug.
+What do you call a nosy pepper?|Jalapeño business.
+My dad told me a joke about boxing.|I guess I missed the punchline.
+I got a new pair of gloves, but they're both lefts.|On the one hand it's great. On the other, it's just not right.
+I ordered a chicken and an egg online.|I'll let you know.
+What did the drummer name his twin daughters?|Anna One and Anna Two.
+My neighbour knocked on my door at 2 a.m.|Luckily I was still up playing my bagpipes.
+Why did the hipster burn his tongue?|He drank his coffee before it was cool.
+I was struggling to figure out how lightning works.|Then it struck me.
+What do you get from a pampered cow?|Spoiled milk.
+I made a joke about statistics.|Turns out it was mean.
+What do lawyers wear to court?|Lawsuits.
+I ate a clock yesterday.|It was very time-consuming.
+Knock knock. Who's there? Boo.|Boo who? Don't cry, it's just a joke.
+Knock knock. Who's there? Justin.|Justin who? Justin time for coffee!
+What did the lettuce say to the celery?|"Quit stalking me."
+Waiter: "How did you find your steak, sir?"|"I moved a potato and there it was."
+I used to work at a blanket factory...|But it folded.
+What do you call a pony with a sore throat?|A little hoarse.
+What do you call a dinosaur that crashes his car?|Tyrannosaurus wrecks.
+My wife asked if I'd seen the dog bowl.|I didn't know he could.
+I told a joke about a roof once.|It went over everybody's head.
+What do you call a shoe made from a banana?|A slipper.
+What do you call a man without a shovel?|Douglas.
+What do you call a dog that loves bubble baths?|A shampoodle.
+A man walks into a library and asks for a burger and fries.|The librarian says, "This is a library." So he whispers, "Sorry... a burger and fries."
+Why did the stadium get hot after the game?|All the fans left.
+Velcro...|What a rip-off.
+What did the grape do when it got stepped on?|It let out a little wine.
+What do you call a cow with a nervous twitch?|Beef jerky.
+My wife said a diamond necklace would make her happier than anything.|So I got her nothing.
+My daughter said, "Dada, can you put my shoes on?"|I said, "No, I don't think they'll fit me."
+Why do you never see elephants hiding in trees?|Because they're really good at it.
+Why are elephants so wrinkled?|Have you ever tried to iron one?
+I've been thinking about taking up meditation.|It's better than sitting around doing nothing.
+I'm learning sign language.|It's pretty handy.
+Singing in the shower is fun until you get soap in your mouth.|Then it's a soap opera.
+What do you call a can opener that doesn't work?|A can't opener.
+I started a new job as a historian...|But there's no future in it.
+Why don't they play poker in the jungle?|Too many cheetahs.
+I used to think I was indecisive.|But now I'm not so sure.
+I'm on a seafood diet.|I see food and I eat it.
+What do you call a happy cowboy?|A jolly rancher.
+I couldn't figure out how to put my seatbelt on.|Then it clicked.
+I'm worried about the calendar.|Its days are numbered.
+How do you keep a bull from charging?|Take away its credit card.
+My wife asked me to stop impersonating a flamingo.|I had to put my foot down.
+I'm writing a book on reverse psychology.|Don't buy it.
+I got fired from the orange juice factory.|I just couldn't concentrate.
+Did you hear about the cheese factory that exploded?|There was nothing left but de-brie.
+What did the mountain climber name his son?|Cliff.
+What did the traffic light say to the car?|"Don't look, I'm changing."
+What kind of cheese is always sad?|Blue cheese.
+I bought the world's worst thesaurus yesterday.|Not only is it terrible, it's terrible.
+My wife accused me of being immature.|I told her to get out of my fort.
+Did you hear about the guy who invented Life Savers?|He made a mint.
+I used to be addicted to the hokey pokey...|But I turned myself around.
+Knock knock. Who's there? Interrupting cow.|Interrupting cow wh— MOO!
+What do you call two birds in love?|Tweethearts.
+I'm so good at sleeping...|I can do it with my eyes closed.
+I got fired from the keyboard factory.|I wasn't putting in enough shifts.
+What did the volcano say to its sweetheart?|"I lava you."
+Did you hear about the two antennas that got married?|The ceremony was okay, but the reception was excellent.
+Why did the gardener plant light bulbs?|He wanted to grow a power plant.
+I'm not lazy.|I'm in energy-saving mode.
+What do you call a fake stone in Ireland?|A sham rock.
+I can't take my dog to the pond anymore.|The ducks keep attacking him. That's what I get for buying a pure bread dog.
+Why do seagulls fly over the sea?|If they flew over the bay, they'd be bagels.
+Last night I dreamt I was writing The Lord of the Rings.|My wife said I was Tolkien in my sleep.
+What did the zero say to the eight?|"Nice belt."
+Thanks for explaining the word "many" to me.|It means a lot.
+I have a step-ladder.|I never knew my real ladder.
+I told my wife I could make a car out of spaghetti.|You should've seen her face when I drove pasta.
+What do you call a turkey the day after Christmas?|Lucky.
+What did the sushi say to the bee?|"Wasabi!"
+What do you call cheese that isn't yours?|Nacho cheese.
+Two windmills are standing in a field. One asks, "What's your favourite music?"|The other says, "I'm a big metal fan."
+I bought a ceiling fan.|Now I'm a big fan of ceilings.
+What did the duck say when it bought lipstick?|"Put it on my bill."
+How do you get a baby astronaut to sleep?|You rocket.
+Knock knock. Who's there? Tank.|Tank who? You're welcome!
+I started a new career in archaeology.|Now my career's in ruins.
+What do you call an old snowman?|Water.
+I got a job testing mattresses.|I've never been so well rested at work.
+I have a fear of speed bumps...|But I'm slowly getting over it.
+I just burned 2,000 calories.|That's the last time I nap with brownies in the oven.
+"I'll call you later."|"Don't call me Later. Call me Dada."
+What do you call a sheep with no legs?|A cloud.
+Why are elevator jokes so good?|They work on so many levels.
+Did you hear the rumour about butter?|Well, I'm not going to spread it.
+Why can't a bicycle stand up by itself?|It's two tired.
+I used to be an electrician.|The job was shocking.
+My wife said I should do lunges to stay in shape.|That would be a big step forward.
+Someone stole my mood ring.|I don't know how I feel about that.
+What time did the man go to the dentist?|Tooth hurt-y.
+I told my wife she was drawing her eyebrows too high.|She looked surprised.
+How do you make a tissue dance?|Put a little boogie in it.
+I used to be a banker...|But I lost interest.
+I'm not a fan of spring cleaning.|To be honest, I'm not a fan of summer, fall or winter cleaning either.
+Why was the belt arrested?|For holding up a pair of pants.
+I'd tell you a chemistry joke...|But I know I wouldn't get a reaction.
+I told my friend 10 jokes to get him to laugh.|Sadly, no pun in ten did.
+I ordered a book on how to scam people.|It never arrived.
+What's the best way to carve wood?|Whittle by whittle.
+I wanted to be a professional fisherman...|But I didn't have the net worth.
+I thought about going on an all-almond diet.|But that's just nuts.
+A horse walks into a café.|The barista asks, "Why the long face?"
+What's the best thing about Switzerland?|I don't know, but the flag is a big plus.
+What do you call a cow with no legs?|Ground beef.
+I tried to catch fog yesterday.|Mist.
+Knock knock. Who's there? Olive.|Olive who? Olive you, Dada!
+I used to sell vacuum cleaners.|It really sucked.
+I just wrote a song about tortillas.|Actually, it's more of a wrap.
+I used to be a shoe salesman...|Until they gave me the boot.
+Why couldn't the pirate play cards?|He was sitting on the deck.
+I'd tell you a joke about a boomerang...|But it'll come back to me.
+What do you call a cold dog?|A chili dog.
+I quit my job at the helium factory.|I refuse to be spoken to in that tone.
+What did the beaver say to the tree?|"It's been nice gnawing you."
+I used to work at a deli...|But I just couldn't cut it.
+I asked my wife if I could have a dog for Christmas.|She said no, I'd have turkey like everyone else.
+My son is studying to be a surgeon.|I hope he makes the cut.
+What do you call a bee that can't make up its mind?|A maybe.
+I'd avoid the sushi if I were you.|It's a little fishy.
+I invented a new word today.|Plagiarism.
+"Is this pool safe for diving?"|"It deep-ends."
+A Roman walks into a bar, holds up two fingers and says...|"Five beers, please."
+I went to buy some camouflage pants...|But I couldn't find any.
+What do you call a pig that does karate?|A pork chop.
+Spring is here!|I got so excited I wet my plants.
+A skeleton walks into a café.|He orders a coffee and a mop.
+Why did Dada bury his flashlight?|Because the batteries died.
+How do you know if a vampire has a cold?|He starts coffin.
+Knock knock. Who's there? Howard.|Howard who? Howard I know? You're the one telling the jokes.
+What do you call a moose with no name?|Anonymoose.
+My wife says I never listen to her.|At least I think that's what she said.
+How do you make seven an even number?|Take away the S.
+I don't play soccer because I enjoy it.|I just do it for kicks.
+My wife asked me to sync her phone...|So I threw it in the lake.
+If you see a robbery at an Apple Store...|Does that make you an iWitness?
+Did you hear about the fire at the circus?|It was in tents.
+Why did the picture go to jail?|Because it was framed.
+I love telling Dada jokes.|Sometimes he even laughs.
+I don't trust stairs.|They're always up to something.
+I used to hate facial hair...|But then it grew on me.
+Did you hear about the guy who stole the calendar?|He got twelve months.
+I got kicked out of a secret cooking society.|I spilled the beans.
+Two peanuts were walking down the street.|One was a-salted.
+How do you make a good egg roll?|Push it down a hill.
+"Dada, can you call me a cab?"|"Sure. You're a cab."
+Why did the scarecrow win an award?|He was outstanding in his field.
+Why are fish so smart?|They live in schools.
+Want to hear a joke about paper?|Never mind, it's tearable.
+Why don't skeletons fight each other?|They don't have the guts.
+Two muffins are in an oven. One says, "Wow, it's hot in here!"|The other says, "Aah! A talking muffin!"
+I tried writing with a broken pencil.|It was pointless.
+I don't always tell dad jokes...|But when I do, I'm a faux pa.
+What's the best-smelling insect?|A deodor-ant.
+I don't trust trees.|They seem kind of shady.
+What did the judge say when the skunk walked into court?|"Odour in the court!"
+What do you call a monkey that loves potato chips?|A chipmunk.
+"I'm hungry."|"Hi Hungry, I'm Dada."
+What do you call a dog that does magic tricks?|A labracadabrador.
+What do you call an alligator in a vest?|An investigator.
+How do trees get on the internet?|They log in.
+I'll never play hide-and-seek with mountains.|They always peak.
+What has four wheels and flies?|A garbage truck.
+Why did the hockey player bring string to the game?|So he could tie the score.
+People say age is just a number.|Age is clearly a word.
+Did you hear about the guy who invented the knock-knock joke?|He won the "no-bell" prize.
+I asked my dog what two minus two is.|He said nothing.
+I used to be a lumberjack...|But I couldn't hack it, so they gave me the axe.
+I accidentally swallowed some food colouring.|The doctor says I'm okay, but I feel like I've dyed a little inside.
+What did the policeman say to his belly button?|"You're under a vest."
+What kind of key opens a banana?|A mon-key.
+What do you call a man who can't stand?|Neil.
+What do frogs order at restaurants?|French flies.
+What's orange and sounds like a parrot?|A carrot.
+I accidentally handed my wife a glue stick instead of lipstick.|She still isn't talking to me.
+What did Yoda say when he saw himself in 4K?|"HDMI."
+How do you make an octopus laugh?|With ten-tickles.
+What do you call a bear in the rain?|A drizzly bear.
+Why did the kid throw the clock out the window?|He wanted to see time fly.
+What's a ghost's favourite dessert?|I scream.
+Why did the cookie go to the doctor?|It felt crummy.
+How do you organize a space party?|You planet.
+Why did the banana go to the doctor?|It wasn't peeling well.
+Why did the robber take a bath?|He wanted to make a clean getaway.
+What do you call a dog that can tell time?|A watch dog.
+Why did the student eat his homework?|The teacher said it was a piece of cake.
+What did one plate say to the other?|"Dinner's on me."
+Why was the broom late?|It over-swept.
+What did the hat say to the scarf?|"You hang around, I'll go on ahead."`;
+
+const J = RAW.split("\n").map(l => l.split("|"));
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, "0");
+const now = new Date();
+// Count days since the mug's first morning, so the list keeps going across years instead of restarting each January.
+const start = Date.UTC(2026, 11, 25);
+const rawDay = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - start) / 864e5);
+const SPECIAL = {"11-12": ["Why are birthdays good for you?", "Statistics show that people who have the most of them live the longest. Happy birthday, " + NAME + "!"],
+                 "12-25": now.getFullYear() === 2026
+                   ? ["What's the best gift a dad can get?", "A mug that tells a new joke every day. Merry Christmas, " + NAME + "!"]
+                   : ["How does a sheep say Merry Christmas?", "\"Fleece Navidad!\" Merry Christmas, " + NAME + "!"],
+                 "12-31": ["What is a New Year's resolution?", "Something that goes in one year and out the other. Happy New Year, " + NAME + "!"]};
+const sp = SPECIAL[(now.getMonth()+1) + "-" + now.getDate()];
+// One-time exception to the one-joke-a-day rule: a second joke on Christmas 2026 only.
+const EXTRA = {"2026-12-25": ["What did Yoda say when he saw himself in 4K?", "\"HDMI.\""]};
+const extra = EXTRA[now.getFullYear() + "-" + (now.getMonth()+1) + "-" + now.getDate()];
+if (sp) J.push(sp);
+// Each time through the list gets its own shuffled order (cycle 0 keeps the written order).
+const N = sp ? J.length - 1 : J.length;
+// Before Christmas 2026, count back from the end of the list so the preview days use jokes Dada won't see for about a year.
+const day = rawDay >= 0 ? rawDay : ((rawDay % N) + N) % N;
+const cycle = Math.floor(day / N), pos = day % N;
+function orderFor(c) {
+  const o = [...Array(N).keys()];
+  if (c === 0) return o;
+  let t = (c * 2654435761) >>> 0;
+  const rnd = () => { t = (t + 0x6D2B79F5) >>> 0; let r = Math.imul(t ^ (t >>> 15), 1 | t); r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r; return ((r ^ (r >>> 14)) >>> 0) / 4294967296; };
+  for (let i = N - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; }
+  return o;
+}
+const todayIdx = sp ? J.length - 1 : orderFor(cycle)[pos];
+let cur = todayIdx, last = -1;
+
+$("title").textContent = NAME + "'s joke of the day";
+document.title = NAME + "'s joke of the day";
+$("date").textContent = now.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
+
+function show(i, isToday) {
+  cur = i;
+  const [q, a] = J[i];
+  const card = document.querySelector(".card");
+  card.classList.remove("pop"); void card.offsetWidth; card.classList.add("pop");
+  $("q").textContent = q;
+  $("a").textContent = a;
+  $("a").hidden = true;
+  $("tag").textContent = "Today's joke";
+}
+
+$("reveal").addEventListener("click", () => {
+  $("a").hidden = false; $("reveal").hidden = true;
+  if (extra) $("bonus").hidden = false;
+  else $("foot").hidden = false;
+});
+$("bonus").addEventListener("click", () => {
+  $("bonus").hidden = true;
+  const c = $("card2"); c.hidden = false; c.classList.add("pop");
+  c.scrollIntoView({behavior: "smooth", block: "start"});
+});
+if (extra) {
+  $("q2").textContent = extra[0];
+  $("a2").textContent = extra[1];
+  $("foot").textContent = "Those are today's jokes. Scan the mug again tomorrow!";
+  $("reveal2").addEventListener("click", () => { $("a2").hidden = false; $("reveal2").hidden = true; $("foot").hidden = false; });
+}
+
+show(todayIdx, true);
+}
+</script>
+</body>
+</html>
